@@ -72,16 +72,26 @@ git clone <seu-repositorio>
 cd gemini-bridge
 ```
 
-2. Compile o servidor:
+2. Compile o servidor (escolha conforme seu SO):
+
+**Linux/macOS:**
+```bash
+bash build.sh
+```
+
+**Windows:**
+```bat
+build.bat
+```
+
+Os scripts compilam para todas as plataformas e salvam os binários em `dist/`. Para compilar apenas para o SO atual:
 ```bash
 go build -o gemini-bridge .
 ```
 
-No Windows, o binário será `gemini-bridge.exe`.
-
 3. Verifique que o binário foi criado:
 ```bash
-ls -la gemini-bridge*
+ls dist/
 ```
 
 ## Configuração no Claude Code
@@ -214,6 +224,40 @@ O Gemini Bridge implementa dois níveis de segurança através dos modos de apro
 3. Mantenha seu repositório versionado com commits frequentes
 4. Use .gitignore adequado para evitar rastrear arquivos sensíveis
 
+## Skill para Claude Code: gemini-explore
+
+A skill `gemini-explore` ensina o Claude Code a usar as ferramentas deste MCP de forma estruturada — explorando antes de implementar, sempre com aprovação do usuário.
+
+### Instalação da Skill
+
+1. Copie a pasta `skills/gemini-explore` para o diretório de skills do Claude Code:
+
+**Windows:**
+```bash
+xcopy /E /I skills\gemini-explore "%USERPROFILE%\.claude\skills\gemini-explore"
+```
+
+**macOS/Linux:**
+```bash
+cp -r skills/gemini-explore ~/.claude/skills/gemini-explore
+```
+
+2. Reinicie Claude Code. A skill estará disponível automaticamente.
+
+### O que a skill faz
+
+Ao receber tarefas de análise ou implementação, o Claude Code seguirá o fluxo:
+
+```
+1. explore_with_gemini  →  analisa o código (sem modificar)
+2. Apresenta plano      →  usuário aprova
+3. execute_gemini_edits →  aplica as mudanças
+```
+
+A skill é acionada automaticamente ao usar frases como _"entenda o código"_, _"analise o fluxo"_, _"mapeie o impacto"_, ou qualquer tarefa não trivial que envolva múltiplos arquivos.
+
+---
+
 ## Estrutura do Projeto
 
 ```
@@ -223,8 +267,56 @@ gemini-bridge/
 ├── go.mod                 # Definição do módulo Go
 ├── go.sum                 # Hash das dependências
 ├── main.go                # Código principal do servidor MCP
-└── gemini-bridge          # Binário compilado (não versionado)
+├── build.sh               # Script de build para Linux/macOS
+├── build.bat              # Script de build para Windows
+├── skills/
+│   └── gemini-explore/
+│       └── SKILL.md       # Skill para Claude Code
+└── dist/                  # Binários compilados (não versionados)
+    ├── gemini-bridge-windows-amd64.exe
+    ├── gemini-bridge-linux-amd64
+    ├── gemini-bridge-linux-arm64
+    ├── gemini-bridge-darwin-amd64
+    └── gemini-bridge-darwin-arm64
 ```
+
+## Versionamento e Releases
+
+O projeto usa **Git tags semver** (`v1.2.3`) para versionar os binários. A versão é embutida no binário via `ldflags` no momento do build.
+
+### Publicar uma nova release
+
+```bash
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+O GitHub Actions (`.github/workflows/release.yml`) executa automaticamente:
+1. Build para todas as plataformas com a versão embutida
+2. Geração do arquivo `SHA256SUMS` com hash de cada binário
+3. Criação da GitHub Release com os binários como assets
+
+Os binários ficam disponíveis na aba **Releases** do repositório com o padrão de nome:
+```
+gemini-bridge-v1.2.0-windows-amd64.exe
+gemini-bridge-v1.2.0-linux-amd64
+gemini-bridge-v1.2.0-linux-arm64
+gemini-bridge-v1.2.0-darwin-amd64
+gemini-bridge-v1.2.0-darwin-arm64
+SHA256SUMS
+```
+
+### Build local com versão
+
+Os scripts `build.sh` e `build.bat` detectam automaticamente a tag atual via `git describe`:
+
+```bash
+bash build.sh    # gera dist/gemini-bridge-v1.2.0-linux-amd64 etc.
+```
+
+Em branches sem tag, a versão será `dev` ou algo como `v1.2.0-3-gabcdef`.
+
+---
 
 ## Desenvolvimento
 

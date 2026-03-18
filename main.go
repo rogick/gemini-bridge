@@ -8,8 +8,10 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 )
 
+var version = "dev"
+
 func main() {
-	s := server.NewMCPServer("Gemini Bridge", "1.0.0", server.WithToolCapabilities(false))
+	s := server.NewMCPServer("Gemini Bridge", version, server.WithToolCapabilities(false))
 
 	// Ferramenta 1: Apenas Leitura (Sem risco)
 	exploreTool := mcp.NewTool("explore_with_gemini",
