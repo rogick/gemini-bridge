@@ -1,0 +1,5 @@
+{
+  "name": "Gemini MCP Bridge",
+  "description": "A secure Model Context Protocol (MCP) server in Go that acts as a bridge between an MCP client and the Google Gemini CLI.",
+  "requestFramePermissions": []
+}

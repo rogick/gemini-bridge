@@ -1,0 +1,125 @@
+# Binários do projeto
+gemini-bridge
+gemini-bridge.exe
+
+# Binários Go compilados
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Diretórios de build e dist
+dist/
+build/
+bin/
+
+# Dependências do Go (vendor/ ignorado, go.sum deve ser versionado)
+vendor/
+
+# Arquivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Neovim
+.nvim/
+
+# Arquivos de sistema operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Editor temporários
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Arquivos de teste e cobertura
+*.out
+coverage.html
+*.coverprofile
+.coverage/
+
+# Arquivos de ambiente
+.env
+.env.local
+.env.*.local
+
+# Arquivos de cache
+.cache/
+tmp/
+temp/
+
+# macOS
+.AppleDouble
+.LSOverride
+._*
+
+# Jetbrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea_modules/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt][a-z]
+Session.vim
+.netrwhist
+*~
+.vim/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Node (se houver scripts auxiliares)
+node_modules/
+npm-debug.log
+yarn-error.log
